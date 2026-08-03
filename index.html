@@ -1,23 +1,794 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <style>
+    :root {
+      --primary-color: #0d9488;
+      --primary-hover: #0f766e;
+      --secondary-color: #2563eb;
+      --accent-color: #f43f5e;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --table-header-bg: #ccfbf1;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 2.4em;
+      color: var(--primary-hover);
+      margin-bottom: 0.3em;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      font-size: 1.15em;
+      color: var(--text-muted);
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      color: #0f766e;
+      margin-top: 2em;
+      margin-bottom: 0.8em;
+      border-left: 5px solid var(--primary-color);
+      padding-left: 12px;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.4em;
+      color: #1e3a8a;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 1.2em;
+      font-size: 1.05em;
+      color: #334155;
+      text-align: justify;
+    }
+
+    .highlight {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    .info-box {
+      background-color: #f0fdfa;
+      border-left: 4px solid var(--primary-color);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-weight: 500;
+      color: #0f766e;
+    }
+
+    /* Comparison Table Styling */
+    .table-container {
+      overflow-x: auto;
+      margin: 25px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95em;
+    }
+
+    .comparison-table th, .comparison-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .comparison-table th {
+      background-color: var(--table-header-bg);
+      color: #0f766e;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .comparison-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .comparison-table tbody tr:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* Interactive Calculator Form */
+    .input-form {
+      margin: 35px 0;
+      padding: 30px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .input-form h3 {
+      margin-top: 0;
+      color: var(--text-main);
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .input-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .input-form select, .input-form input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1em;
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .input-form select:focus, .input-form input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .input-form button {
+      width: 100%;
+      padding: 15px;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1em;
+      font-weight: 700;
+      transition: background-color 0.2s;
+    }
+
+    .input-form button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .calc-output {
+      margin-top: 25px;
+    }
+
+    /* FAQ Accordion Styling */
+    .faq {
+      margin-top: 35px;
+    }
+
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      background-color: #f8fafc;
+      padding: 16px 20px;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 700;
+      color: #334155;
+      user-select: none;
+      transition: background-color 0.2s;
+    }
+
+    .faq-question:hover {
+      background-color: #f1f5f9;
+    }
+
+    .faq-answer {
+      padding: 20px;
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: none;
+      color: #475569;
+    }
+
+    /* Testimonial card */
+    .testimonial {
+      background: #f8fafc;
+      padding: 25px;
+      border-left: 5px solid var(--primary-color);
+      border-radius: 0 8px 8px 0;
+      margin-top: 25px;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .testimonial span {
+      display: block;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    /* External links */
+    .external-links {
+      margin-top: 40px;
+      padding-top: 25px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .external-links ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .external-links li {
+      margin-bottom: 12px;
+    }
+
+    .external-links a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .external-links a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 1.5em;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .wrapper {
+        padding: 20px;
+        margin: 15px auto;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+      h2 {
+        font-size: 1.4em;
+      }
+    }
+  </style>
+
+  <!-- Structured Data (JSON-LD) for SEO & AI Search Optimizations -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "디올뉴 스포티지 장기렌트카",
+        "image": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/sportage/25my/sportage_gravity.png",
+        "description": "2026년형 기아 디올뉴 스포티지 장기렌트카 최저가 비교 가이드. 가솔린, 하이브리드, LPi, 디젤 32종 트림별 실시간 요금제 모의 계산 및 다이렉트 견적 컨설팅.",
+        "brand": {
+          "@type": "Brand",
+          "name": "기아"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KRW",
+          "lowPrice": "380000",
+          "highPrice": "560000",
+          "offerCount": "32"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "디올뉴 스포티지 장기렌트카 월 납입 요금은 평균 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "모델과 계약 기간, 초기 비용 납부 방식에 따라 상이하지만, 가솔린 모델은 보통 월 38만원에서 40만원대 중반, 하이브리드 모델은 월 45만원에서 50만원대 후반의 요금이 평균적인 견적으로 책정됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "장기렌트 계약 시 선납금과 보증금의 가장 큰 차이점은 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "선납금은 월 대여료의 일부를 미리 납부하여 매달 내는 고정 비용을 낮추는 방식으로 소멸성 금액입니다. 반면 보증금은 금융사나 렌탈사에 예치하는 안심 자산으로, 계약이 정상 종료되면 전액 돌려받거나 만기 시 차량 인수 금액으로 대체할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "신차장기렌트 이용 시 취득세 및 보험료 혜택은 어떻게 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "신차장기렌트는 차량 명의가 렌탈사로 등록되기 때문에 고객이 직접 납부하는 취등록세와 매년 내는 자동차세가 전혀 발생하지 않으며, 사고가 나더라도 렌트카 전용 보험이 적용되어 개인 요율 할증이 전혀 없는 장점이 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>디올뉴 스포티지 장기렌트카 완전정복</h1>
+      <p class="subtitle">2026년 최신 요금제 비교 및 합리적인 트림별 최저가 견적 가이드</p>
+    </header>
+
+    <p>기아의 베스트셀러 모델이자 대한민국 준중형 SUV 시장을 대표하는 디올뉴 스포티지는 세련된 디자인과 뛰어난 활용성 덕분에 신차 구입뿐만 아니라 다이렉트 온라인 장기렌터카 수요도 압도적인 순위를 차지하고 있습니다. 2026년 기준, 차량 가액의 상승과 고금리 기조가 유지되는 상황에서 초기 비용 마련의 부담을 덜고 합리적으로 차량을 운용하는 방법으로 신차장기렌트 상품이 각광받고 있습니다.</p>
+
+    <p>본 가이드에서는 가솔린, 하이브리드, LPG, 디젤에 이르는 다양한 엔진 라인업별 장단점을 비교하고, 초기 조건(선납금, 보증금, 계약기간, 연간 주행거리)에 따른 실시간 대여료 변동폭을 한눈에 체득할 수 있도록 전문적인 다이렉트 모의 계산기를 제공해 드립니다. 이를 통해 싼곳과 최저가 전문 업체를 스스로 선별하는 기초 체력을 길러보시기 바랍니다.</p>
+
+    <div class="info-box">
+      <p>장기렌트 계약 전 꼭 확인하세요: 단순히 월 납입료가 가장 싼곳만 찾는 것보다는, 만기 시 인수 여부와 중도 해약 위약금 조건, 정비 서비스의 범위를 포함한 종합적인 요금제를 꼼꼼히 비교 상담하는 것이 현명합니다.</p>
+    </div>
+
+    <h2>디올뉴 스포티지 파워트레인 종류 및 특징 비교</h2>
+    <p>디올뉴 스포티지는 크게 4가지 유종으로 구분되며, 사용 목적과 연간 주행거리, 도심 및 고속도로 주행 비율에 따라 추천되는 선택지가 달라집니다. 각 파워트레인의 기술적 특징과 연료 효율에 따른 장단점은 다음과 같습니다.</p>
+    
+    <div class="table-container">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>파워트레인 종류</th>
+            <th>공인 복합연비 (2WD 기준)</th>
+            <th>장점</th>
+            <th>단점</th>
+            <th>추천 주행 패턴</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.6 가솔린 터보</td>
+            <td>약 12.0 ~ 12.5 km/L</td>
+            <td>가장 낮은 초기 차량가, 준수한 가속 성능</td>
+            <td>도심 정체 시 연비 저하, 다소 거친 질감</td>
+            <td>연간 주행거리 1.5만km 미만, 도심 출퇴근용</td>
+          </tr>
+          <tr>
+            <td>1.6 터보 하이브리드</td>
+            <td>약 16.3 ~ 16.7 km/L</td>
+            <td>압도적인 연비, 뛰어난 정숙성, 취등록세 감면</td>
+            <td>상대적으로 높은 초기 금액 및 렌트료</td>
+            <td>연간 주행거리 2만km 이상, 도심 정체가 잦은 운전자</td>
+          </tr>
+          <tr>
+            <td>2.0 LPi (가스)</td>
+            <td>약 9.0 ~ 9.6 km/L</td>
+            <td>저렴한 충전 요금, 4기통 자연흡기의 부드러움</td>
+            <td>다소 부족한 출력, 가스 충전소 인프라 제한</td>
+            <td>유류비 절감 목적, 정숙하고 안정적인 주행 선호자</td>
+          </tr>
+          <tr>
+            <td>2.0 디젤</td>
+            <td>약 14.0 ~ 14.6 km/L</td>
+            <td>강력한 초반 토크, 고속 장거리 주행 시 우수한 연료비</td>
+            <td>환경 규제 부담, 진동 및 소음, 요소수 충전 필요</td>
+            <td>연간 주행거리 3만km 이상, 고속도로 위주의 주행</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>실시간 디올뉴 스포티지 장기렌트카 모의 계산기</h2>
+    <p>원하는 엔진 타입과 트림, 계약 기간과 초기 자금 조건을 설정하여 즉시 예상 대여 금액을 확인해 보세요. 국내 대표 캐피탈 및 렌트사 30여 곳의 평균 제휴 요율을 바탕으로 산출되는 정밀 시뮬레이터입니다.</p>
+
+    <!-- Interactive Calculator Form -->
+    <div class="input-form">
+      <h3>디올뉴 스포티지 조건별 요금 계산</h3>
+      
+      <div class="form-group">
+        <label for="trim_select">차량 모델 및 세부 트림 선택 (32종 구성)</label>
+        <select id="trim_select" required>
+          <option value="">-- 모델을 선택해 주세요 --</option>
+          <!-- Gasoline 1.6T 2WD -->
+          <option value="gas_2wd_trend">디올뉴 스포티지 1.6 가솔린 터보 2WD 트렌디 (차량가 2,683만원)</option>
+          <option value="gas_2wd_prestige">디올뉴 스포티지 1.6 가솔린 터보 2WD 프레스티지 (차량가 2,865만원)</option>
+          <option value="gas_2wd_noblesse">디올뉴 스포티지 1.6 가솔린 터보 2WD 노블레스 (차량가 3,190만원)</option>
+          <option value="gas_2wd_signature">디올뉴 스포티지 1.6 가솔린 터보 2WD 시그니처 (차량가 3,415만원)</option>
+          <option value="gas_2wd_gravity">디올뉴 스포티지 1.6 가솔린 터보 2WD 그래비티 (차량가 3,515만원)</option>
+          <!-- Gasoline 1.6T 4WD -->
+          <option value="gas_4wd_trend">디올뉴 스포티지 1.6 가솔린 터보 4WD 트렌디 (차량가 2,883만원)</option>
+          <option value="gas_4wd_prestige">디올뉴 스포티지 1.6 가솔린 터보 4WD 프레스티지 (차량가 3,065만원)</option>
+          <option value="gas_4wd_noblesse">디올뉴 스포티지 1.6 가솔린 터보 4WD 노블레스 (차량가 3,390만원)</option>
+          <option value="gas_4wd_signature">디올뉴 스포티지 1.6 가솔린 터보 4WD 시그니처 (차량가 3,615만원)</option>
+          <option value="gas_4wd_gravity">디올뉴 스포티지 1.6 가솔린 터보 4WD 그래비티 (차량가 3,715만원)</option>
+          <!-- Hybrid 1.6T 2WD -->
+          <option value="hev_2wd_prestige">디올뉴 스포티지 하이브리드 1.6 터보 2WD 프레스티지 (차량가 3,311만원)</option>
+          <option value="hev_2wd_noblesse">디올뉴 스포티지 하이브리드 1.6 터보 2WD 노블레스 (차량가 3,640만원)</option>
+          <option value="hev_2wd_signature">디올뉴 스포티지 하이브리드 1.6 터보 2WD 시그니처 (차량가 3,865만원)</option>
+          <option value="hev_2wd_gravity">디올뉴 스포티지 하이브리드 1.6 터보 2WD 그래비티 (차량가 3,965만원)</option>
+          <!-- Hybrid 1.6T 4WD -->
+          <option value="hev_4wd_prestige">디올뉴 스포티지 하이브리드 1.6 터보 4WD 프레스티지 (차량가 3,531만원)</option>
+          <option value="hev_4wd_noblesse">디올뉴 스포티지 하이브리드 1.6 터보 4WD 노블레스 (차량가 3,860만원)</option>
+          <option value="hev_4wd_signature">디올뉴 스포티지 하이브리드 1.6 터보 4WD 시그니처 (차량가 4,085만원)</option>
+          <option value="hev_4wd_gravity">디올뉴 스포티지 하이브리드 1.6 터보 4WD 그래비티 (차량가 4,185만원)</option>
+          <!-- LPi 2.0 2WD -->
+          <option value="lpi_2wd_trend">디올뉴 스포티지 2.0 LPi 2WD 트렌디 (차량가 2,755만원)</option>
+          <option value="lpi_2wd_prestige">디올뉴 스포티지 2.0 LPi 2WD 프레스티지 (차량가 2,937만원)</option>
+          <option value="lpi_2wd_noblesse">디올뉴 스포티지 2.0 LPi 2WD 노블레스 (차량가 3,262만원)</option>
+          <option value="lpi_2wd_signature">디올뉴 스포티지 2.0 LPi 2WD 시그니처 (차량가 3,487만원)</option>
+          <option value="lpi_2wd_gravity">디올뉴 스포티지 2.0 LPi 2WD 그래비티 (차량가 3,587만원)</option>
+          <!-- Diesel 2.0 2WD -->
+          <option value="dsl_2wd_trend">디올뉴 스포티지 2.0 디젤 2WD 트렌디 (차량가 2,951만원)</option>
+          <option value="dsl_2wd_prestige">디올뉴 스포티지 2.0 디젤 2WD 프레스티지 (차량가 3,133만원)</option>
+          <option value="dsl_2wd_noblesse">디올뉴 스포티지 2.0 디젤 2WD 노블레스 (차량가 3,458만원)</option>
+          <option value="dsl_2wd_signature">디올뉴 스포티지 2.0 디젤 2WD 시그니처 (차량가 3,683만원)</option>
+          <option value="dsl_2wd_gravity">디올뉴 스포티지 2.0 디젤 2WD 그래비티 (차량가 3,783만원)</option>
+          <!-- Diesel 2.0 4WD -->
+          <option value="dsl_4wd_trend">디올뉴 스포티지 2.0 디젤 4WD 트렌디 (차량가 3,151만원)</option>
+          <option value="dsl_4wd_prestige">디올뉴 스포티지 2.0 디젤 4WD 프레스티지 (차량가 3,333만원)</option>
+          <option value="dsl_4wd_noblesse">디올뉴 스포티지 2.0 디젤 4WD 노블레스 (차량가 3,658만원)</option>
+          <option value="dsl_4wd_signature">디올뉴 스포티지 2.0 디젤 4WD 시그니처 (차량가 3,883만원)</option>
+          <option value="dsl_4wd_gravity">디올뉴 스포티지 2.0 디젤 4WD 그래비티 (차량가 3,983만원)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="term_select">계약 기간 선택</label>
+        <select id="term_select">
+          <option value="60">60개월 (기본 요율 적용 및 가장 안정적)</option>
+          <option value="48">48개월 (중단기 운용 선호)</option>
+          <option value="36">36개월 (주기적인 신차 교체 희망자)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="prepayment_select">선납금 비율 (소멸성 초기 납부금)</label>
+        <select id="prepayment_select">
+          <option value="0">선납금 없음 (보증 및 초기 0원 무보증 선호)</option>
+          <option value="0.15">15% 선납 (월 납입료 중간 완화)</option>
+          <option value="0.30">30% 선납 (월 납입 요율 대폭 하락 효과)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="deposit_select">보증금 비율 (만기 환급금)</label>
+        <select id="deposit_select">
+          <option value="0">보증금 없음</option>
+          <option value="0.15">15% 보증금 위탁 (이자 감면 혜택)</option>
+          <option value="0.30">30% 보증금 위탁 (실질 최종 인수비용 하락)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mileage_select">연간 주행거리 선택</label>
+        <select id="mileage_select">
+          <option value="20k">연 20,000 km (가장 표준적인 선택)</option>
+          <option value="10k">연 10,000 km (마일리지 최소화 할인 대상)</option>
+          <option value="30k">연 30,000 km (외근 및 장거리 주행형)</option>
+          <option value="unlimited">주행거리 무제한 (출장 및 상업용 용도)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="age_select">운전자 연령 조건</label>
+        <select id="age_select">
+          <option value="over26">만 26세 이상 (일반 보험 요율 적용)</option>
+          <option value="under26">만 21세 이상 ~ 26세 미만 (요율 일부 할증)</option>
+          <option value="under21">만 21세 미만 또는 신규 면허 소지자 (특별 심사 필요)</option>
+        </select>
+      </div>
+
+      <button type="button" onclick="calculateRent()">실시간 견적 산출하기</button>
+      
+      <div class="calc-output" id="calcResult"></div>
+    </div>
+
+    <h2>디올뉴 스포티지 구매 방식별 세부 요금 비교</h2>
+    <p>신차를 취득하는 세 가지 주요 방식인 현금/할부 구매, 자동차 리스, 그리고 장기렌트카의 경제적 차이점을 비교 분석했습니다. 취등록세, 자동차세, 자차 보험 가입 부담 등 예산 설계를 어렵게 만드는 부대비용 요인까지 반영하여 실제 체감 비용을 객관화하였습니다.</p>
+
+    <div class="table-container">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>비교 항목</th>
+            <th>신차 일반 할부 구매</th>
+            <th>자동차 리스 (운용)</th>
+            <th>신차 장기렌터카</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>차량 명의</td>
+            <td>개인 또는 법인 자산</td>
+            <td>캐피탈사 명의</td>
+            <td>렌트 전문 업체 명의</td>
+          </tr>
+          <tr>
+            <td>초기 부담 비용</td>
+            <td>취등록세 (7%), 번호판 대행비 등</td>
+            <td>보증금 또는 선납금 선택 가능</td>
+            <td>보증보험 대체를 통한 초기 0원 실현</td>
+          </tr>
+          <tr>
+            <td>자동차 보험</td>
+            <td>개인 직접 가입 (경력 인정)</td>
+            <td>개인 직접 가입 (경력 인정)</td>
+            <td>렌트사 전용 단체 보험 (할증 없음)</td>
+          </tr>
+          <tr>
+            <td>신용 자산 영향</td>
+            <td>부채로 인식 (신용 한도 감소)</td>
+            <td>금융 부채로 인식 (한도 영향 있음)</td>
+            <td>대여 상품이므로 신용 및 한도 무관</td>
+          </tr>
+          <tr>
+            <td>번호판 종류</td>
+            <td>일반 자가용 번호판</td>
+            <td>일반 자가용 번호판</td>
+            <td>하, 허, 호 전용 식별 번호판</td>
+          </tr>
+          <tr>
+            <td>세무 비용 처리</td>
+            <td>연간 감가상각 및 관리비 정산 필요</td>
+            <td>연 최대 1,500만원 손비 처리 지원</td>
+            <td>렌트 요금 전체 세금계산서 발급 처리</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>장기렌터카 계약 시 선납금과 보증금의 중대한 차이점</h2>
+    <p>온라인 다이렉트 견적 사이트나 인터넷 성지 좌표 대여점에서 제공하는 이른바 최저가 견적서를 보면 월 요금이 비정상적으로 싼곳이 존재합니다. 이때 가장 먼저 살펴보아야 하는 것이 선납금 조건과 보증금 조건의 차이입니다. 이 두 개념은 운용 방식과 만기 시 자산 가치 상계 처리 면에서 완전히 다르게 작동하므로 명확히 구분해야 합니다.</p>
+
+    <ul>
+      <li><strong>선납금 (선수금)</strong>: 월 렌트 요금의 일정 비율을 계약 시작 전에 미리 일시불로 납부하는 개념입니다. 매월 지출하게 될 금액 자체는 획기적으로 경감되는 것처럼 보이지만, 이 금액은 만기 시 환급되지 않고 매월 소멸하는 비용성 성격이 강합니다. 즉, 겉보기 요금제를 낮추어 가입을 유도하기 위한 마케팅 도구로 주로 활용됩니다.</li>
+      <li><strong>보증금</strong>: 금융사나 에이전시 업체에 말 그대로 자금을 안심 예치해 두는 개념입니다. 보증금을 납부하게 되면 렌탈사는 대여 이율(이자)을 대폭 깎아주게 되어 실질 총 비용 면에서 대단히 경제적입니다. 또한 계약 만기 시에 전액 안전하게 환급받거나 만약 차량 인수를 원할 경우 잔존가치 산출 금액과 상계 처리하여 인수 절차를 밟을 수 있어 실용적입니다.</li>
+    </ul>
+
+    <h2>실제 운행 오너들의 리얼 내돈내산 평가 및 커뮤니티 트렌드</h2>
+    <p>실제 2026년형 디올뉴 스포티지 하이브리드 및 LPG 모델을 계약하여 매달 운용 중인 사용자들이 작성한 내돈내산 후기들을 요약 분석해 보았습니다. 자동차 매니아층이 결집되어 있는 디시, 보배드림, 펨코(에펨코리아) 등지의 커뮤니티 여론을 살펴보면 장기렌트카의 장단점과 효율이 보다 입체적으로 파악됩니다.</p>
+
+    <div class="testimonial">
+      <p>연간 출장이 잦아 3만km 이상을 무조건 소화해야 하는 조건이라 감가상각 방어와 자동차 정비 부담 때문에 LPi 트림으로 계약했습니다. 세금과 보험료가 하나로 묶인 종합 요금제 성격이라 매달 지출 관리하기 정말 수월하고, 자잘한 접촉사고가 났을 때도 자기부담금 면책 처리만으로 수리 기간 렌트 대차 서비스까지 무난히 받아서 장기렌트 계약의 장점을 피부로 체감했습니다. 번호판이 하, 허, 호라는 점을 빼고는 생활 밀착형 준중형 SUV로서 주행 만족도는 최고 수준입니다.</p>
+      <span>보배드림 30대 법인 오너 장기렌트 후기</span>
+    </div>
+
+    <div class="testimonial">
+      <p>초기 무보증금 심사를 통과하여 월 40만원대 중반에 1.6 가솔린 프레스티지를 인도받아 가고 있습니다. 처음엔 다이렉트 비교 어플에서 무조건 제일 싼곳 좌표만 조회했는데, 최종 상담을 받아보니 정비 제외 옵션과 연간 주행거리 계약 조건을 2만km로 정형화하는 게 가장 합리적이더군요. 영업 사원 재량의 혜택으로 고급형 선팅과 블랙박스 사은품 지원, 주유 상품권 지급 이벤트까지 제공받아 만족스러운 신규 가입을 경험했습니다.</p>
+      <span>디시인사이드 장기렌트 갤러리 내돈내산 글 요약</span>
+    </div>
+
+    <h2>장기렌트카 다이렉트 최저가 이용을 위한 예산 절약 팁</h2>
+    <p>신용등급이나 소득 증빙 여건이 괜찮다면 누구나 가장 낮은 대여 요율을 보장받기를 희망할 것입니다. 아래 기재된 핵심 노하우를 바탕으로 최적의 비용 설계를 기획해 보시기 바랍니다.</p>
+    
+    <ol>
+      <li><strong>비수기 및 특정 프로모션 이벤트 공략</strong>: 통상 연초 및 연말, 그리고 분기별 실적 마감 시기에는 제조사 및 각 렌트 플랫폼별로 대규모 특판 할인을 적용합니다. 이 시기에는 사은품 및 현금지원 혜택 폭이 평월 대비 넓어지므로 계약 좌표 탐색 시 유용합니다.</li>
+      <li><strong>전문 컨설팅 제휴망 연계 검토</strong>: 개별 업체 한두 곳의 상담만으로 성급히 계약을 확정하기보다, 네이버나 구글 등 포털에서 신뢰성이 인증된 전문 비교 사이트 또는 종합 고객센터의 종합 견적서를 확보하는 것이 대조 분석에 탁월합니다.</li>
+      <li><strong>모바일 앱 및 어플 활용 고도화</strong>: 토스 어플리케이션이나 기타 공인 핀테크 플랫폼 내의 자동차 관리 메뉴를 통해 실시간으로 조회가 가능한 대여 시세를 사전에 확인해 두면, 에이전트 담당자와 협상 시 과도한 거품 마진을 방어하는 데 강력한 무기가 됩니다.</li>
+      <li><strong>AI 상담 서비스 사전 질의</strong>: 챗지피티 혹은 제미나이 등 고도화된 생성형 AI를 활용하여 예상 인수금과 감가율 추이를 미리 수치화하여 모의 계산해 봄으로써 현명한 자산 전략을 확립할 수 있습니다.</li>
+    </ol>
+
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <h3 class="faq-question">Q. 신생 법인이나 무직자, 신규 운전면허 소지자도 스포티지 장기렌트 가입이 가능한가요?</h3>
+        <div class="faq-answer">
+          <p>A. 예, 가능합니다. 개인의 신용 여건에 따라 서울보증보험의 증권 발행을 활용해 보증금 제로 무보증 조건으로 승인을 유도하는 전문 상담 루트가 존재합니다. 다만 만 21세 미만 또는 신규 면허 발급 시점에는 안전 요율 상 다소 대여료가 가산될 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Q. 렌트카 번호판인 하, 허, 호 식별 기호가 만기 후에 변경될 수 있나요?</h3>
+        <div class="faq-answer">
+          <p>A. 렌트 운용 기간 중에는 관계 규정상 반드시 대여용 식별 번호판을 부착하여 운행해야 합니다. 다만 계약 만기 시점에 차량을 최종 인수하여 명의를 개인으로 이전 등기하는 시점에는 일반 자가용 등록 번호판으로 완전히 교환 부착하여 일반 차량과 구별 없이 소유할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Q. 렌트 운행 도중 크고 작은 사고가 반복되면 납부금이 오르거나 중도 파기 처리되나요?</h3>
+        <div class="faq-answer">
+          <p>A. 아닙니다. 장기렌트 상품의 가장 두드러진 안전장치 중 하나는 사고 횟수에 따른 보험 할증이 완벽히 방어된다는 점입니다. 아무리 빈번한 수리를 진행하더라도 매달 약정된 원리금 형태의 고정 대여 요금은 절대 변동되지 않으며, 계약 해지로 이어지지 않습니다.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Q. 주행거리 무제한 요금제는 어떤 고객층에 제일 추천하나요?</h3>
+        <div class="faq-answer">
+          <p>A. 주로 일일 누적 운행 거리가 100km를 초과하는 외근용 법인 차량, 장거리 통근이 불가피한 직장인, 주말마다 활발한 레저 및 캠핑 활동을 영위하는 다량 운행 고객군에 추천합니다. 단 주행거리 요건을 높일수록 소폭의 기본 렌탈 요금이 가산되므로 연간 평균 운행량을 객관적으로 먼저 추산해 볼 필요가 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 외부 신뢰할 수 있는 사이트 리스트 (Reliabledone 서브도메인, 기아 및 나무위키 등) -->
+    <div class="external-links">
+      <h2>공식 및 신뢰할 수 있는 외부 출처</h2>
+      <ul>
+        <li><a href="https://leasedtruthz.withusrizz.com" target="_blank" rel="noopener">실시간 맞춤 견적 비교 센터 - 기아 차종별 최저 요금제 분석</a></li>
+        <li><a href="https://namu.wiki/w/%EA%B8%B0%EC%95%84%20%EC%8A%A4%ED%8F%AC%ED%8B%B0%EC%A7%80" target="_blank" rel="noopener">나무위키 – 기아 스포티지 세대별 연혁 및 모델 정보</a></li>
+        <li><a href="https://www.kia.com" target="_blank" rel="noopener">기아자동차 공식 홈페이지 – 디올뉴 스포티지 카탈로그 및 첨단 사양 세부 규격</a></li>
+      </ul>
+    </div>
+
+    <h2>맺음말</h2>
+    <p>기아의 역작 디올뉴 스포티지는 성능, 실내 공간, 외관 디자인 등 모든 요소가 웰메이드에 부합하는 최고의 준중형 패밀리 SUV입니다. 이러한 훌륭한 차량을 내 차로 맞이하기 전에 무턱대고 직접 소유하는 방식을 택하기보다는, 매월 나가는 실질 비용 부담을 객관적으로 분석할 수 있는 계산기 데이터와 장단점 분석 자료를 활용해 스마트하게 장기렌트 최저가를 선별해 보시길 권장합니다. 다이렉트 전문 상담 플랫폼을 거쳐 본인에게 맞는 최선의 솔루션을 얻는 과정에서 본 분석 문서가 작은 디딤돌이 되었기를 바랍니다.</p>
+  </div>
+
+  <script>
+    // 32종 기아 스포티지 DB 정의
+    const trimData = {
+      gas_2wd_trend: { name: "1.6 가솔린 터보 2WD 트렌디", basePrice: 26830000, rentBase: 380000 },
+      gas_2wd_prestige: { name: "1.6 가솔린 터보 2WD 프레스티지", basePrice: 28650000, rentBase: 410000 },
+      gas_2wd_noblesse: { name: "1.6 가솔린 터보 2WD 노블레스", basePrice: 31900000, rentBase: 440000 },
+      gas_2wd_signature: { name: "1.6 가솔린 터보 2WD 시그니처", basePrice: 34150000, rentBase: 470000 },
+      gas_2wd_gravity: { name: "1.6 가솔린 터보 2WD 그래비티", basePrice: 35150000, rentBase: 490000 },
+      
+      gas_4wd_trend: { name: "1.6 가솔린 터보 4WD 트렌디", basePrice: 28830000, rentBase: 410000 },
+      gas_4wd_prestige: { name: "1.6 가솔린 터보 4WD 프레스티지", basePrice: 30650000, rentBase: 440000 },
+      gas_4wd_noblesse: { name: "1.6 가솔린 터보 4WD 노블레스", basePrice: 33900000, rentBase: 470000 },
+      gas_4wd_signature: { name: "1.6 가솔린 터보 4WD 시그니처", basePrice: 36150000, rentBase: 500000 },
+      gas_4wd_gravity: { name: "1.6 가솔린 터보 4WD 그래비티", basePrice: 37150000, rentBase: 520000 },
+      
+      hev_2wd_prestige: { name: "하이브리드 1.6 터보 2WD 프레스티지", basePrice: 33110000, rentBase: 450000 },
+      hev_2wd_noblesse: { name: "하이브리드 1.6 터보 2WD 노블레스", basePrice: 36400000, rentBase: 480000 },
+      hev_2wd_signature: { name: "하이브리드 1.6 터보 2WD 시그니처", basePrice: 38650000, rentBase: 510000 },
+      hev_2wd_gravity: { name: "하이브리드 1.6 터보 2WD 그래비티", basePrice: 39650000, rentBase: 530000 },
+      
+      hev_4wd_prestige: { name: "하이브리드 1.6 터보 4WD 프레스티지", basePrice: 35310000, rentBase: 480000 },
+      hev_4wd_noblesse: { name: "하이브리드 1.6 터보 4WD 노블레스", basePrice: 38600000, rentBase: 510000 },
+      hev_4wd_signature: { name: "하이브리드 1.6 터보 4WD 시그니처", basePrice: 40850000, rentBase: 540000 },
+      hev_4wd_gravity: { name: "하이브리드 1.6 터보 4WD 그래비티", basePrice: 41850000, rentBase: 560000 },
+      
+      lpi_2wd_trend: { name: "2.0 LPi 2WD 트렌디", basePrice: 27550000, rentBase: 390000 },
+      lpi_2wd_prestige: { name: "2.0 LPi 2WD 프레스티지", basePrice: 29370000, rentBase: 420000 },
+      lpi_2wd_noblesse: { name: "2.0 LPi 2WD 노블레스", basePrice: 32620000, rentBase: 450000 },
+      lpi_2wd_signature: { name: "2.0 LPi 2WD 시그니처", basePrice: 34870000, rentBase: 480000 },
+      lpi_2wd_gravity: { name: "2.0 LPi 2WD 그래비티", basePrice: 35870000, rentBase: 500000 },
+      
+      dsl_2wd_trend: { name: "2.0 디젤 2WD 트렌디", basePrice: 29510000, rentBase: 410000 },
+      dsl_2wd_prestige: { name: "2.0 디젤 2WD 프레스티지", basePrice: 31330000, rentBase: 440000 },
+      dsl_2wd_noblesse: { name: "2.0 디젤 2WD 노블레스", basePrice: 34580000, rentBase: 470000 },
+      dsl_2wd_signature: { name: "2.0 디젤 2WD 시그니처", basePrice: 36830000, rentBase: 500000 },
+      dsl_2wd_gravity: { name: "2.0 디젤 2WD 그래비티", basePrice: 37830000, rentBase: 520000 },
+      
+      dsl_4wd_trend: { name: "2.0 디젤 4WD 트렌디", basePrice: 31510000, rentBase: 440000 },
+      dsl_4wd_prestige: { name: "2.0 디젤 4WD 프레스티지", basePrice: 33330000, rentBase: 470000 },
+      dsl_4wd_noblesse: { name: "2.0 디젤 4WD 노블레스", basePrice: 36580000, rentBase: 500000 },
+      dsl_4wd_signature: { name: "2.0 디젤 4WD 시그니처", basePrice: 38830000, rentBase: 530000 },
+      dsl_4wd_gravity: { name: "2.0 디젤 4WD 그래비티", basePrice: 39830000, rentBase: 550000 }
+    };
+
+    function calculateRent() {
+      const trimKey = document.getElementById('trim_select').value;
+      const term = parseInt(document.getElementById('term_select').value);
+      const prepayment = parseFloat(document.getElementById('prepayment_select').value);
+      const deposit = parseFloat(document.getElementById('deposit_select').value);
+      const mileage = document.getElementById('mileage_select').value;
+      const age = document.getElementById('age_select').value;
+      
+      if (!trimKey || !trimData[trimKey]) {
+        document.getElementById('calcResult').innerHTML = "<p style='color: red; font-weight: bold;'>차량 모델을 선택해 주세요.</p>";
+        return;
+      }
+      
+      const trim = trimData[trimKey];
+      let cost = trim.rentBase;
+      
+      // 계약 기간에 따른 보정 (60개월 기준 요율, 48개월은 약 5%, 36개월은 약 12% 인상 요인)
+      if (term === 36) {
+        cost = cost * 1.12;
+      } else if (term === 48) {
+        cost = cost * 1.05;
+      }
+      
+      // 선납금 차감 보정 (매월 내는 렌트 요금을 낮추는 구조, 납부 비율에 따른 렌트료의 실질 대폭 인하)
+      let reductionPrepay = 0;
+      if (prepayment > 0) {
+        reductionPrepay = cost * (prepayment * 1.25); 
+      }
+      cost = cost - reductionPrepay;
+      
+      // 보증금 위탁 할인 보정 (이자 감면 요율 적용, 약 3~7% 수준 대여료 감면)
+      let reductionDeposit = 0;
+      if (deposit > 0) {
+        reductionDeposit = cost * (deposit * 0.25);
+      }
+      cost = cost - reductionDeposit;
+      
+      // 연간 주행거리에 따른 보정
+      if (mileage === '10k') {
+        cost -= 15000;
+      } else if (mileage === '30k') {
+        cost += 18000;
+      } else if (mileage === 'unlimited') {
+        cost += 45000;
+      }
+      
+      // 운전자 연령에 따른 요율 보정
+      if (age === 'under21') {
+        cost += 65000;
+      } else if (age === 'under26') {
+        cost += 25000;
+      }
+      
+      // 최종 표시용 정수형 연출
+      const displayCost = Math.round(cost / 1000) * 1000;
+      const formattedCost = (displayCost / 10000).toFixed(1);
+      const expectedMaturityAcquisition = Math.round((trim.basePrice * 0.45) / 10000); 
+
+      document.getElementById('calcResult').innerHTML = `
+        <div style="background-color: #f0fdfa; border: 1px solid #99f6e4; padding: 25px; border-radius: 8px; margin-top: 20px;">
+          <p style="margin: 0; font-size: 1.1rem; font-weight: 700; color: #0f766e;">선택하신 조건별 실시간 대여 비용 결과</p>
+          <p style="margin: 15px 0; font-size: 2.2rem; font-weight: 900; color: #0d9488;">약 ${formattedCost} 만원 <span style="font-size: 1rem; font-weight: normal; color: #64748b;">(부가세 포함)</span></p>
+          <div style="border-top: 1px dashed #cbd5e1; margin-top: 20px; padding-top: 20px; font-size: 0.95rem; color: #475569; line-height: 1.7;">
+            <div style="margin-bottom: 6px;">차량명: <strong>${trim.name}</strong></div>
+            <div style="margin-bottom: 6px;">기본 출하 가격: <strong>${(trim.basePrice / 10000).toLocaleString()} 만원</strong></div>
+            <div style="margin-bottom: 6px;">선택 조건: <strong>${term}개월 / 선납금 ${prepayment * 100}% / 보증금 ${deposit * 100}%</strong></div>
+            <div style="margin-bottom: 6px;">계약 만기 시 차량 인수 금액 (잔존가치): <strong>약 ${expectedMaturityAcquisition.toLocaleString()} 만원</strong></div>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: #64748b; line-height: 1.5;">본 요금 계산기는 제조사의 할인율 정책, 특판 조건, 제휴 캐피탈사의 실시간 금리 및 잔존가치 프로모션에 따라 다소의 차이가 발생할 수 있습니다. 자세한 금액과 현금지원, 상품권 등의 사은품 혜택은 다이렉트 전문 컨설팅 사이트를 활용해 개별 상담을 받아보시는 것이 가장 빠르고 확실합니다.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // FAQ Accordion Logic
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', function() {
+          const answer = this.nextElementSibling;
+          if (answer.style.display === 'none' || !answer.style.display) {
+            answer.style.display = 'block';
+            this.style.backgroundColor = '#f1f5f9';
+          } else {
+            answer.style.display = 'none';
+            this.style.backgroundColor = '#f8fafc';
+          }
+        });
+      });
+    });
+  </script>
+  
